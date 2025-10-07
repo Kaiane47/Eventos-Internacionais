@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Shows Internacionais</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Mega Shows Internacionais</h1>
+    <nav>
+      <a href="#eventos">Eventos</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#inscricao">Inscrição</a>
+    </nav>
+  </header>
+
+  <!-- Carrossel -->
+  <section id="eventos">
+    <h2>Próximos Shows</h2>
+    <div class="carousel-container">
+      <button class="prev">&#10094;</button>
+      <div class="carousel">
+        <div class="card">
+          <img src="chase atlantic.png" alt="Chase Atlantic" />
+          <h3>Chase Atlantic</h3>
+          <p>São Paulo - 12/11/2025</p>
+        </div>
+        <div class="card">
+          <img src="weeknd.png" alt="The Weeknd" />
+          <h3>The Weeknd</h3>
+          <p>Nova York - 25/11/2025</p>
+        </div>
+        <div class="card">
+          <img src="codplay.png" alt="Coldplay" />
+          <h3>Coldplay</h3>
+          <p>Londres - 05/12/2025</p>
+        </div>
+        <div class="card">
+          <img src="imagine dragons.png" alt="Imagine Dragons" />
+          <h3>Imagine Dragons</h3>
+          <p>Tóquio - 15/12/2025</p>
+        </div>
+        <div class="card">
+          <img src="billie.png" alt="Billie Eilish" />
+          <h3>Billie Eilish</h3>
+          <p>Los Angeles - 22/12/2025</p>
+        </div>
+        <div class="card">
+          <img src="ariana grande.png" alt="Ariana Grande" />
+          <h3>Ariana Grande</h3>
+          <p>Paris - 10/01/2026</p>
+        </div>
+        <div class="card">
+          <img src="harry style.webp" alt="Harry Styles" />
+          <h3>Harry Styles</h3>
+          <p>Toronto - 20/01/2026</p>
+        </div>
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- Calendário -->
+  <section id="calendario">
+    <h2>Calendário de Shows</h2>
+    <div class="calendar-header">
+      <button id="prevMonth">&#10094;</button>
+      <h3 id="monthYear"></h3>
+      <button id="nextMonth">&#10095;</button>
+    </div>
+    <div id="calendar"></div>
+  </section>
+
+  <!-- Formulário -->
+  <section id="inscricao">
+    <h2>Inscreva-se</h2>
+    <form>
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required />
+
+      <label for="evento">Escolha o show:</label>
+      <select id="evento" required>
+        <option>Chase Atlantic - São Paulo</option>
+        <option>The Weeknd - Nova York</option>
+        <option>Coldplay - Londres</option>
+        <option>Imagine Dragons - Tóquio</option>
+        <option>Billie Eilish - Los Angeles</option>
+        <option>Ariana Grande - Paris</option>
+        <option>Harry Styles - Toronto</option>
+      </select>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Mega Shows Internacionais</p>
+  </footer>
+
+  <script src="teste.js"></script>
+</body>
+</html>
