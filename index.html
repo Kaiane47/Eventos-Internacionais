@@ -1,108 +1,531 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mega Shows Internacionais</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- Cabeçalho -->
-  <header>
-    <h1>Mega Shows Internacionais</h1>
-    <nav>
-      <a href="#eventos">Eventos</a>
-      <a href="#calendario">Calendário</a>
-      <a href="#inscricao">Inscrição</a>
-    </nav>
-  </header>
+  <title>World Events / Eventos Internacionais</title>
+  <link rel="stylesheet" href="estilo.css" />
+  <style>
+    /* ===== Partículas (mantive seu estilo) ===== */
+    .particulas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: var(--escuro, #0a0a0a);
+      overflow: hidden;
+    }
+    .particula {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: flutuar 15s ease-in-out infinite;
+    }
+    @keyframes flutuar {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(30px, -20px); }
+      50% { transform: translate(-20px, -40px); }
+      75% { transform: translate(15px, 20px); }
+      100% { transform: translate(0, 0); }
+    }
 
-  <!-- Carrossel -->
-  <section id="eventos">
-    <h2>Próximos Shows</h2>
-    <div class="carousel-container">
-      <button class="prev">&#10094;</button>
-      <div class="carousel">
-        <div class="card">
-          <img src="chase atlantic.png" alt="Chase Atlantic" />
-          <h3>Chase Atlantic</h3>
-          <p>São Paulo - 12/11/2025</p>
-        </div>
-        <div class="card">
-          <img src="weeknd.png" alt="The Weeknd" />
-          <h3>The Weeknd</h3>
-          <p>Nova York - 25/11/2025</p>
-        </div>
-        <div class="card">
-          <img src="codplay.png" alt="Coldplay" />
-          <h3>Coldplay</h3>
-          <p>Londres - 05/12/2025</p>
-        </div>
-        <div class="card">
-          <img src="imagine dragons.png" alt="Imagine Dragons" />
-          <h3>Imagine Dragons</h3>
-          <p>Tóquio - 15/12/2025</p>
-        </div>
-        <div class="card">
-          <img src="billie.png" alt="Billie Eilish" />
-          <h3>Billie Eilish</h3>
-          <p>Los Angeles - 22/12/2025</p>
-        </div>
-        <div class="card">
-          <img src="ariana grande.png" alt="Ariana Grande" />
-          <h3>Ariana Grande</h3>
-          <p>Paris - 10/01/2026</p>
-        </div>
-        <div class="card">
-          <img src="harry style.webp" alt="Harry Styles" />
-          <h3>Harry Styles</h3>
-          <p>Toronto - 20/01/2026</p>
-        </div>
-      </div>
-      <button class="next">&#10095;</button>
+    /* ===== Layout básico (apenas ajustes rápidos inline — troque por seu estilo em estilo.css) ===== */
+    :root{ --bg:#07070a; --card:#0f1724; --muted:#9aa4b2; --accent:#547acc; --glass: rgba(255,255,255,0.03);}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#e6eef6;background:var(--bg);-webkit-font-smoothing:antialiased}
+    .navegador{position:sticky;top:0;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));backdrop-filter: blur(6px);z-index:50;padding:10px 20px}
+    .menu{list-style:none;display:flex;gap:18px;align-items:center;margin:0;padding:0}
+    .menu-link{color:#e6eef6;text-decoration:none;font-weight:600}
+    .menu-link:hover{color:var(--accent)}
+
+    .cabecalho{text-align:center;padding:80px 20px 40px 20px}
+    .Foto-perfil{max-width:220px;border-radius:12px;display:block;margin:0 auto 18px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+    .cabeçalho-subtitulo{color:var(--muted);margin-top:8px}
+
+    section{padding:48px 20px;max-width:1100px;margin:0 auto}
+    .sobre-caixa{background:var(--glass);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    h2{margin:0 0 18px 0;color:#fff}
+
+    /* ===== Cards de eventos ===== */
+    .Projetos-caixa{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .Projetos-card{background:var(--card);padding:12px;border-radius:12px;display:flex;gap:12px;align-items:flex-start}
+    .Projetos-imagem{width:110px;height:110px;border-radius:8px;object-fit:cover;flex-shrink:0}
+    .caixas-textos h3{margin:0 0 6px 0}
+    .caixas-textos p{margin:0 0 8px 0;color:var(--muted);font-size:0.95rem}
+    .caixas-textos a, .btn-inscrever{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+    .caixas-textos a:hover, .btn-inscrever:hover{opacity:0.95}
+
+    /* ===== Calendário ===== */
+    .calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+    #calendar{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+    .weekday{font-size:0.85rem;color:var(--muted);text-align:center}
+    .day{min-height:78px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01);position:relative;color:#dbe9ff}
+    .day .num{font-weight:700}
+    .day.empty{background:transparent}
+    .day.has-event{box-shadow: 0 0 0 2px rgba(84,122,204,0.08) inset}
+    .event-dot{position:absolute;right:8px;bottom:8px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 2px 6px rgba(84,122,204,0.18)}
+
+    /* evento selecionado lista */
+    .events-on-date{margin-top:12px;background:var(--glass);padding:12px;border-radius:10px;color:var(--muted)}
+    .event-item{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+    .event-item b{color:#fff}
+
+    /* ===== Forms ===== */
+    .formulario-contato{display:grid;gap:12px;max-width:640px}
+    .campo label{display:block;font-size:0.9rem;margin-bottom:6px;color:var(--muted)}
+    .campo input, .campo textarea, .campo select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:#0b1220;color:#eaf5ff}
+    .botao-enviar{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+
+    /* ===== Footer ===== */
+    footer{margin-top:48px;padding:28px 20px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);background:transparent}
+
+    /* responsivo */
+    @media (max-width:680px){
+      .Foto-perfil{max-width:160px}
+      .day{min-height:64px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Partículas -->
+  <div class="particulas"></div>
+
+  <!-- NAV -->
+  <nav class="navegador">
+    <ul class="menu">
+      <li><a class="menu-link" href="#inicio">Início</a></li>
+      <li><a class="menu-link" href="#sobre">Sobre</a></li>
+      <li><a class="menu-link" href="#eventos">Eventos</a></li>
+      <li><a class="menu-link" href="#calendario">Calendário</a></li>
+      <li><a class="menu-link" href="#inscricao">Inscrição</a></li>
+      <li><a class="menu-link" href="#contatos">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / INÍCIO -->
+  <main id="inicio" class="cabecalho">
+    <img src="OIP.webp" alt="Eventos Internacionais" class="Foto-perfil">
+    <h1>World Events</h1>
+    <p class="cabeçalho-subtitulo">Os maiores shows, festivais e eventos internacionais — reunidos aqui.</p>
+  </main>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <div class="sobre-caixa">
+      <p>
+        Divulgamos os maiores eventos do mundo — música, esportes, cultura e tecnologia.
+        Encontre informações, calendário e faça sua inscrição rapidamente pelo WhatsApp.
+      </p>
     </div>
   </section>
 
-  <!-- Calendário -->
+  <!-- EVENTOS (cards com imagens) -->
+  <section id="eventos">
+    <h2>Próximos Eventos</h2>
+    <div class="Projetos-caixa" id="events-cards">
+      <!-- Card 1 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="chase atlantic.png" alt="Chase Atlantic">
+        <div class="caixas-textos">
+          <h3>Chase Atlantic</h3>
+          <p>São Paulo — 12/11/2025</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="Chase Atlantic — São Paulo — 12/11/2025">Inscrever-se</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="weeknd.png" alt="The Weeknd">
+        <div class="caixas-textos">
+          <h3>The Weeknd</h3>
+          <p>Nova York — 25/11/2025</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="The Weeknd — Nova York — 25/11/2025">Inscrever-se</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="codplay.png" alt="Coldplay">
+        <div class="caixas-textos">
+          <h3>Coldplay</h3>
+          <p>Londres — 05/12/2025</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="Coldplay — Londres — 05/12/2025">Inscrever-se</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="imagine dragons.png" alt="Imagine Dragons">
+        <div class="caixas-textos">
+          <h3>Imagine Dragons</h3>
+          <p>Tóquio — 15/12/2025</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="Imagine Dragons — Tóquio — 15/12/2025">Inscrever-se</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="billie.png" alt="Billie Eilish">
+        <div class="caixas-textos">
+          <h3>Billie Eilish</h3>
+          <p>Los Angeles — 22/12/2025</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="Billie Eilish — Los Angeles — 22/12/2025">Inscrever-se</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="ariana grande.png" alt="Ariana Grande">
+        <div class="caixas-textos">
+          <h3>Ariana Grande</h3>
+          <p>Paris — 10/01/2026</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="Ariana Grande — Paris — 10/01/2026">Inscrever-se</a>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="Projetos-card">
+        <img class="Projetos-imagem" src="harry style.webp" alt="Harry Styles">
+        <div class="caixas-textos">
+          <h3>Harry Styles</h3>
+          <p>Toronto — 20/01/2026</p>
+          <a class="btn-inscrever" href="#inscricao" data-event="Harry Styles — Toronto — 20/01/2026">Inscrever-se</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO DINÂMICO -->
   <section id="calendario">
     <h2>Calendário de Shows</h2>
     <div class="calendar-header">
-      <button id="prevMonth">&#10094;</button>
-      <h3 id="monthYear"></h3>
-      <button id="nextMonth">&#10095;</button>
+      <button id="prevMonth" class="botao-enviar">&#10094; Mês anterior</button>
+      <h3 id="monthYear">—</h3>
+      <button id="nextMonth" class="botao-enviar">Próximo mês &#10095;</button>
     </div>
-    <div id="calendar"></div>
+
+    <div id="calendar">
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- cabeçalhos e dias gerados por JS -->
+      </div>
+
+      <div id="eventsInfo" class="events-on-date">
+        <strong>Eventos do mês</strong>
+        <div id="eventsList" style="margin-top:8px;"></div>
+      </div>
+    </div>
   </section>
 
-  <!-- Formulário -->
+  <!-- INSCRIÇÃO (formulário específico de inscrição) -->
   <section id="inscricao">
     <h2>Inscreva-se</h2>
-    <form>
-      <label for="nome">Nome:</label>
-      <input type="text" id="nome" required />
+    <form id="inscricaoForm" class="formulario-contato">
+      <div class="campo">
+        <label for="inscricao-nome">Nome</label>
+        <input id="inscricao-nome" required />
+      </div>
+      <div class="campo">
+        <label for="inscricao-email">E-mail</label>
+        <input id="inscricao-email" type="email" required />
+      </div>
+      <div class="campo">
+        <label for="inscricao-evento">Escolha o evento</label>
+        <select id="inscricao-evento" required>
+          <option value="">— selecione —</option>
+          <option>Chase Atlantic — São Paulo — 12/11/2025</option>
+          <option>The Weeknd — Nova York — 25/11/2025</option>
+          <option>Coldplay — Londres — 05/12/2025</option>
+          <option>Imagine Dragons — Tóquio — 15/12/2025</option>
+          <option>Billie Eilish — Los Angeles — 22/12/2025</option>
+          <option>Ariana Grande — Paris — 10/01/2026</option>
+          <option>Harry Styles — Toronto — 20/01/2026</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="inscricao-obs">Observações (opcional)</label>
+        <textarea id="inscricao-obs" rows="3" placeholder="Ex.: 2 ingressos, assento próximo ao palco..."></textarea>
+      </div>
+      <button type="submit" class="botao-enviar">Enviar inscrição via WhatsApp</button>
+    </form>
+  </section>
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" required />
-
-      <label for="evento">Escolha o show:</label>
-      <select id="evento" required>
-        <option>Chase Atlantic - São Paulo</option>
-        <option>The Weeknd - Nova York</option>
-        <option>Coldplay - Londres</option>
-        <option>Imagine Dragons - Tóquio</option>
-        <option>Billie Eilish - Los Angeles</option>
-        <option>Ariana Grande - Paris</option>
-        <option>Harry Styles - Toronto</option>
-      </select>
-
-      <button type="submit">Enviar</button>
+  <!-- CONTATO (mensagem geral) -->
+  <section id="contatos">
+    <h2>Contato</h2>
+    <form id="contatoForm" class="formulario-contato">
+      <div class="campo">
+        <label for="contato-nome">Nome</label>
+        <input id="contato-nome" required />
+      </div>
+      <div class="campo">
+        <label for="contato-email">E-mail</label>
+        <input id="contato-email" type="email" />
+      </div>
+      <div class="campo">
+        <label for="contato-mensagem">Mensagem</label>
+        <textarea id="contato-mensagem" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="botao-enviar">Enviar mensagem via WhatsApp</button>
     </form>
   </section>
 
   <footer>
-    <p>© 2025 Mega Shows Internacionais</p>
+    <p>© 2025 World Events — Todos os direitos reservados</p>
   </footer>
 
-  <script src="teste.js"></script>
+  <!-- SCRIPTS: partículas, calendário e formulários -->
+  <script>
+    /* ===== Partículas (seu script) ===== */
+    (function createParticles(){
+      const container = document.querySelector('.particulas');
+      const cores = ['#547acc', '#1E90FF', '#00CED1', '#8A2BE2', '#FF69B4'];
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particula');
+        const size = Math.random() * 15 + 5;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+        p.style.top = Math.random() * window.innerHeight + 'px';
+        p.style.left = Math.random() * window.innerWidth + 'px';
+        p.style.animationDuration = (10 + Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    /* ===== Dados dos eventos (formato ISO para facilitar) ===== */
+    const EVENTS = [
+      { title: 'Chase Atlantic', date: '2025-11-12', city: 'São Paulo', img: 'img/chase-atlantic.png' },
+      { title: 'The Weeknd', date: '2025-11-25', city: 'Nova York', img: 'img/weeknd.png' },
+      { title: 'Coldplay', date: '2025-12-05', city: 'Londres', img: 'img/coldplay.png' },
+      { title: 'Imagine Dragons', date: '2025-12-15', city: 'Tóquio', img: 'img/imagine-dragons.png' },
+      { title: 'Billie Eilish', date: '2025-12-22', city: 'Los Angeles', img: 'img/billie.png' },
+      { title: 'Ariana Grande', date: '2026-01-10', city: 'Paris', img: 'img/ariana-grande.png' },
+      { title: 'Harry Styles', date: '2026-01-20', city: 'Toronto', img: 'img/harry-styles.webp' }
+    ];
+
+    /* ===== Calendar render ===== */
+    const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    const weekdayNames = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+    let curr = new Date();
+    let currentMonth = curr.getMonth();
+    let currentYear = curr.getFullYear();
+
+    const monthYearEl = document.getElementById('monthYear');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const eventsList = document.getElementById('eventsList');
+
+    function renderCalendar(month, year){
+      monthYearEl.textContent = `${monthNames[month]} ${year}`;
+
+      // Limpa grid e desenha cabeçalhos
+      calendarGrid.innerHTML = '';
+      weekdayNames.forEach(w => {
+        const el = document.createElement('div');
+        el.className = 'weekday';
+        el.textContent = w;
+        calendarGrid.appendChild(el);
+      });
+
+      const firstDayIndex = new Date(year, month, 1).getDay(); // 0..6
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // espaços vazios antes do primeiro dia
+      for (let i = 0; i < firstDayIndex; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day empty';
+        calendarGrid.appendChild(empty);
+      }
+
+      // dias do mês
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateISO = new Date(year, month, day).toISOString().slice(0,10);
+        const dayCell = document.createElement('div');
+        dayCell.className = 'day';
+        dayCell.dataset.date = dateISO;
+        dayCell.innerHTML = `<div class="num">${day}</div>`;
+
+        // checar eventos nesse dia
+        const eventsToday = EVENTS.filter(ev => ev.date === dateISO);
+        if (eventsToday.length) {
+          dayCell.classList.add('has-event');
+          const dot = document.createElement('div');
+          dot.className = 'event-dot';
+          dayCell.appendChild(dot);
+        }
+
+        // clique para mostrar eventos do dia
+        dayCell.addEventListener('click', () => {
+          showEventsForDate(dateISO);
+          // rolar para a lista de eventos
+          eventsList.scrollIntoView({behavior:'smooth',block:'center'});
+        });
+
+        calendarGrid.appendChild(dayCell);
+      }
+
+      // atualizar a lista de eventos do mês
+      renderEventsOfMonth(month, year);
+    }
+
+    function renderEventsOfMonth(month, year){
+      const monthStart = `${year}-${String(month+1).padStart(2,'0')}-01`;
+      const monthEvents = EVENTS.filter(ev => {
+        const d = new Date(ev.date);
+        return d.getFullYear() === year && d.getMonth() === month;
+      });
+
+      eventsList.innerHTML = '';
+      if (monthEvents.length === 0) {
+        eventsList.innerHTML = '<div>Nenhum evento neste mês.</div>';
+        return;
+      }
+
+      monthEvents.forEach(ev => {
+        const node = document.createElement('div');
+        node.className = 'event-item';
+        node.innerHTML = `<div>
+                            <div><b>${ev.title}</b></div>
+                            <div style="font-size:.9rem;color:var(--muted)">${ev.city} — ${formatDateBR(ev.date)}</div>
+                          </div>
+                          <div>
+                            <a class="btn-inscrever" href="#inscricao" data-event="${ev.title} — ${ev.city} — ${formatDateBR(ev.date)}">Inscrever</a>
+                          </div>`;
+        eventsList.appendChild(node);
+      });
+
+      // habilita comportamento dos botões de inscrição
+      attachInscreverButtons();
+    }
+
+    function showEventsForDate(dateISO){
+      const evs = EVENTS.filter(ev => ev.date === dateISO);
+      if (evs.length === 0){
+        eventsList.innerHTML = '<div>Nenhum evento nesta data.</div>';
+        return;
+      }
+      eventsList.innerHTML = `<div><strong>Eventos em ${formatDateBR(dateISO)}:</strong></div>`;
+      evs.forEach(ev => {
+        const el = document.createElement('div');
+        el.className = 'event-item';
+        el.innerHTML = `<div><b>${ev.title}</b><div style="font-size:.9rem;color:var(--muted)">${ev.city} — ${formatDateBR(ev.date)}</div></div>
+                        <div><a class="btn-inscrever" href="#inscricao" data-event="${ev.title} — ${ev.city} — ${formatDateBR(ev.date)}">Inscrever</a></div>`;
+        eventsList.appendChild(el);
+      });
+
+      attachInscreverButtons();
+    }
+
+    function formatDateBR(iso){
+      const d = new Date(iso);
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+
+    document.getElementById('prevMonth').addEventListener('click', () => {
+      currentMonth--;
+      if (currentMonth < 0){ currentMonth = 11; currentYear--; }
+      renderCalendar(currentMonth, currentYear);
+    });
+    document.getElementById('nextMonth').addEventListener('click', () => {
+      currentMonth++;
+      if (currentMonth > 11){ currentMonth = 0; currentYear++; }
+      renderCalendar(currentMonth, currentYear);
+    });
+
+    // render inicial
+    renderCalendar(currentMonth, currentYear);
+
+    /* ===== Formularios: inscrição e contato (abre WhatsApp) ===== */
+    const INSCRICAO_NUMBER = '555192950957'; // ajuste o número se necessário
+    const CONTATO_NUMBER = '555192950957';
+
+    const inscricaoForm = document.getElementById('inscricaoForm');
+    inscricaoForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const nome = document.getElementById('inscricao-nome').value.trim();
+      const email = document.getElementById('inscricao-email').value.trim();
+      const evento = document.getElementById('inscricao-evento').value.trim();
+      const obs = document.getElementById('inscricao-obs').value.trim();
+
+      if (!nome || !email || !evento){
+        alert('Por favor preencha nome, e-mail e escolha o evento.');
+        return;
+      }
+
+      let msg = `Olá! Meu nome é ${nome}.%0AQuero me inscrever no evento: ${evento}.%0AEmail: ${email}.`;
+      if (obs) msg += `%0AObservações: ${encodeURIComponent(obs)}`;
+      const link = `https://wa.me/${INSCRICAO_NUMBER}?text=${msg}`;
+      window.open(link, '_blank');
+    });
+
+    const contatoForm = document.getElementById('contatoForm');
+    contatoForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const nome = document.getElementById('contato-nome').value.trim();
+      const email = document.getElementById('contato-email').value.trim();
+      const mensagem = document.getElementById('contato-mensagem').value.trim();
+
+      if (!nome || !mensagem){
+        alert('Por favor preencha seu nome e a mensagem.');
+        return;
+      }
+
+      let msg = `Olá! Meu nome é ${nome}.`;
+      if (email) msg += `%0AEmail: ${encodeURIComponent(email)}`;
+      msg += `%0A%0A${encodeURIComponent(mensagem)}`;
+      const link = `https://wa.me/${CONTATO_NUMBER}?text=${msg}`;
+      window.open(link, '_blank');
+    });
+
+    /* ===== Permitir que botões "Inscrever-se" preencham o select (UX) ===== */
+    function attachInscreverButtons(){
+      document.querySelectorAll('.btn-inscrever').forEach(btn => {
+        btn.removeEventListener('click', btn.__handler); // limpa handler antigo se houver
+        const handler = function(e){
+          // se o botão é anchor com data-event
+          const ev = btn.dataset.event || btn.getAttribute('data-event') || btn.textContent;
+          // preencher select e focar
+          const select = document.getElementById('inscricao-evento');
+          if (ev){
+            // tenta encontrar opção coincidente (ou cria temporária)
+            let found = Array.from(select.options).find(o => o.textContent.trim() === ev.trim());
+            if (found) {
+              select.value = found.value || found.text;
+            } else {
+              // criar opção temporária
+              const opt = document.createElement('option');
+              opt.text = ev;
+              opt.value = ev;
+              opt.selected = true;
+              select.appendChild(opt);
+              select.value = ev;
+            }
+          }
+          // rolar até o formulário
+          document.getElementById('inscricao').scrollIntoView({behavior:'smooth'});
+        };
+        btn.__handler = handler;
+        btn.addEventListener('click', handler);
+      });
+    }
+    attachInscreverButtons();
+
+    /* ===== Ajuste: se clicar em card "Inscrever-se" com hash, prevenir salto de link duplicado (opcional) ===== */
+    document.querySelectorAll('a[href^="#inscricao"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        // allow anchor but we already scroll and prefill; let browser handle focus
+      });
+    });
+
+  </script>
 </body>
 </html>
+

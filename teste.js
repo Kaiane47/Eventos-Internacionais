@@ -1,4 +1,4 @@
-// --- Carrossel ---
+
 const carousel = document.querySelector(".carousel");
 const prev = document.querySelector(".prev");
 const next = document.querySelector(".next");
@@ -14,7 +14,6 @@ prev.addEventListener("click", () => {
   carousel.style.transform = `translateX(${-index * 280}px)`;
 });
 
-// --- Calendário com imagens ---
 const events = {
   "12/11/2025": { nome: "Chase Atlantic", img: "chase atlantic.png" },
   "25/11/2025": { nome: "The Weeknd", img: "weeknd.png" },
@@ -26,7 +25,7 @@ const events = {
   
 };
 
-let currentMonth = 10; // Novembro (0 = Jan, 11 = Dez)
+let currentMonth = 10; 
 let currentYear = 2025;
 
 function generateCalendar(month, year) {
@@ -79,5 +78,5 @@ document.getElementById("nextMonth").addEventListener("click", () => {
   generateCalendar(currentMonth, currentYear);
 });
 
-// inicia em Novembro 2025
+
 generateCalendar(currentMonth, currentYear);
